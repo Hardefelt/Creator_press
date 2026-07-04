@@ -1,3 +1,3 @@
-# creator_press
+# Creator_press
 
-Project repository for creator_press.
+Private project repository for Creator_press.
