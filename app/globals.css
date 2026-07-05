@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  /* omni.se palette — extracted from live CSS */
+  --color-omni-bg: #fff8ec;
+  --color-omni-surface: #ffffff;
+  --color-omni-text: #202020;
+  --color-omni-text-muted: #888888;
+  --color-omni-headline: #0f0e0e;
+  --color-omni-accent: #de5e3a;
+  --color-omni-accent-hover: #c54f30;
+  --color-omni-border: #494949;
+  --color-omni-tag: #517b70;
+  --color-omni-link: #de5e3a;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-omni-bg text-omni-text font-[family-name:var(--font-body)] antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-[family-name:var(--font-display)] text-omni-headline;
+  }
+
+  a {
+    @apply text-omni-link hover:text-omni-accent-hover transition-colors;
+  }
+}
+
+@layer components {
+  .reading-column {
+    @apply max-w-[680px] mx-auto leading-relaxed;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-md bg-omni-accent px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-omni-accent-hover disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center rounded-md border border-omni-border/20 bg-omni-surface px-5 py-2.5 text-sm font-medium text-omni-text transition-colors hover:bg-omni-bg;
+  }
+
+  .input-field {
+    @apply w-full rounded-md border border-omni-border/20 bg-omni-surface px-4 py-2.5 text-omni-text placeholder:text-omni-text-muted focus:border-omni-accent focus:outline-none focus:ring-1 focus:ring-omni-accent;
+  }
+
+  .card {
+    @apply rounded-lg border border-omni-border/10 bg-omni-surface p-6 shadow-sm;
+  }
+
+  .pull-quote {
+    @apply font-[family-name:var(--font-display)] text-2xl md:text-3xl leading-snug text-omni-headline border-l-4 border-omni-accent pl-6 my-8;
+  }
+
+  .article-body h1 {
+    @apply text-3xl md:text-4xl font-bold mb-6;
+  }
+
+  .article-body h2 {
+    @apply text-xl md:text-2xl font-semibold mt-8 mb-4;
+  }
+
+  .article-body p {
+    @apply mb-4 text-lg leading-relaxed;
+  }
+
+  .article-body ul {
+    @apply list-disc pl-6 mb-4 space-y-2;
+  }
+
+  .article-body blockquote {
+    @apply font-[family-name:var(--font-display)] text-2xl md:text-3xl leading-snug text-omni-headline border-l-4 border-omni-accent pl-6 my-8;
+  }
+}
